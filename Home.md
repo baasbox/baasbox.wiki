@@ -1,3 +1,3 @@
 Welcome to the baasbox wiki!
 
-* Plugin code docs
+* [[Plugin code docs|PluginApi]]
