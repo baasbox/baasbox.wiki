@@ -16,6 +16,45 @@ http().get(function(request){
 });
 ```
 
+### Install
+Whenever a script is installed in the database. An optional installation callback is invoked.
+This is useful to setup something that you need to to get the plugin working.
+To add this callback simply add this lines to your script:
+
+```javascript
+on('install', function(req) { 
+  // do everything you need to get your script working
+  // you may return false from this function to avoid the script be saved in the database.
+  return true; 
+});
+```
+
+### Exposing endpoints
+
+Each script map directly to 0 or 1 endpoint.
+So if you create a new script with name `mycool.script` you can expose it's behavior implementing the `http` function. If you not implement this no endpoint will be available.
+This may be useful if you want to have some shared code accross different plugins without exposing any new endpoint.
+
+```javascript
+http(function(req) {
+ // this function will handle all HTTP methods that are not overridden.
+ // req contains informations about the request such as:
+ var method = req.method;
+ var body = req.body;
+// The return value of this method is the response that will be sent to the client (no callbacks [hell])
+ return {status: /*status code*/200, content: /*any json you want to return*/ {baasbox: 'rocks'}};
+});
+// you can override specific http methods
+http()
+ .get(function(req){
+   // your get request handler
+ })
+ .post(function(req){
+  // your post request handler
+ });
+```
+
+
 ### API
 
 BaasBox exposes some server apis to custom scripts, that enables you to interact with other functionalities. Some of the apis are equivalent to the rest endpoints, but you can do more with scripts.
