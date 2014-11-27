@@ -126,6 +126,40 @@ var doc=Box.Documents.save("cinemas",
 );
 ```
 
+##### Update
+To update a Document, you need to use the API you used for creation.
+The script engine will check the presence of the ID field.
+If the ID exists, then an update will be executed, otherwise the record will be created.
+
+```javascript
+var doc=Box.Documents.save("cinemas",
+    {
+      "id" : "c14ca294-aff0-48d8-899f-6eb0f54f4e18",
+      "city":"london",
+      "address":".....",
+      "name":"....."
+    }
+);
+```
+
+This a complete example:
+```javascript
+var cinema=Box.Documents.find(
+    "cinemas",
+    {where:"id = '" id + "'"}
+);
+//merges the retrieved record with another one 
+cinema=_.extend(cinema,
+    {
+      address2:"....."
+    }
+);
+//logs the content of the cinema 
+Box.log(cinema);
+//updates the Document
+Box.Documents.save("cinemas",cinema);
+
+```
 #### Transactions
 
 Is it possible to execute multiple statement against the database in a transaction:
