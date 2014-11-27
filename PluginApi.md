@@ -78,6 +78,7 @@ var exists = Box.DB.existsCollection('name');
 ```
 
 #### Handling Documents
+##### Query #####
 ```javascript
 Box.Documents.find(<collection name>,parameters)
 ```
@@ -88,6 +89,29 @@ Where:
 ```javascript
 var docs = Box.Documents.find("cinemas",{where:"city = 'london'",orderBy:"name asc"});
 ```
+
+Queries are executed with the privileges and permissions of the user who calls the API
+```javascript
+http().get(function(req){
+    var ret=Box.Documents.find("cinemas",{
+            fields:"name,address as location",
+            where:"city = 'london'",
+            orderBy:"name asc"
+    })
+    return {status: 200,content:ret};    
+});
+```
+
+Or you can wrap the query, and execute it as administrator:
+```javascript
+var result = Box.runAsAdmin(function(){
+    return var ret=Box.Documents.find("cinemas",{
+            fields:"name,address as location",
+            where:"city = 'london'",
+            orderBy:"name asc"
+});
+```
+
 
 #### Transactions
 
