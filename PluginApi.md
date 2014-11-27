@@ -118,6 +118,7 @@ You may need to log informations about your running script. You can see those lo
 To log something from your script you can use:
 ```javascript
 Box.log('my message');
+Box.log(myVeryCoolJsonObject);
 ```
-
+Remember to enable console logging 
 ## Use cases
