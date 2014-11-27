@@ -114,6 +114,17 @@ var result = Box.runAsAdmin(function(){
 });
 ```
 
+##### Creation
+To create a Document:
+```javascript
+var doc=Box.Documents.save("cinemas",
+    {
+      "city":"london",
+      "address":".....",
+      "name":"....."
+    }
+);
+```
 
 #### Transactions
 
