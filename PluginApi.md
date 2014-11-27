@@ -86,6 +86,8 @@ Where:
 + collection name: is the name of the collection
 + parameters: an object that has pairs of key/values that define query criteria
 
+Returns an array of objects.
+
 ```javascript
 var docs = Box.Documents.find("cinemas",{where:"city = 'london'",orderBy:"name asc"});
 ```
