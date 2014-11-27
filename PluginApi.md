@@ -158,7 +158,28 @@ cinema=_.extend(cinema[0],
 Box.log(cinema);
 //updates the Document
 Box.Documents.save("cinemas",cinema);
+```
 
+##### Permissions
+You can grant/revoke permissions on a particular Document.
+```javascript
+        Box.Documents.grant("cinemas",cinema.id,
+            {
+                roles: {
+                    read:["anonymous"],
+                    update:["registered"]
+                    delete:[]
+                },
+                users: {
+                   delete:["user1"],
+                   update:["user1","user2"]
+                }
+            });
+
+        Box.Documents.revoke("cinemas",cinema.id,
+            {
+                .... //as grant
+            });
 ```
 #### Transactions
 
