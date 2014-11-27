@@ -163,6 +163,7 @@ var result = Box.runAsAdmin(function(){
 ### Local storage
 ## Misc functions
 
+###Log
 You may need to log informations about your running script. You can see those logs directly in the console.
 To log something from your script you can use:
 ```javascript
@@ -170,4 +171,21 @@ Box.log('my message');
 Box.log(myVeryCoolJsonObject);
 ```
 Remember to enable console logging 
+
+###Underscore.js support
+You can use the [Underscore.js](http://underscorejs.org/) library inside your scripts. To do so just include the following line on top of your script:
+```javascript
+var _=require('baasbox.underscore');
+```
+Example:
+```javascript
+var _=require('baasbox.underscore');
+http().get(function(req){
+    obj1={"key":"value"};
+    obj2={"key2":"value2","key":2};
+    obj1=_.extend(obj1,obj2);
+    return {status: 200,content:obj1};    
+});
+```
+
 ## Use cases
