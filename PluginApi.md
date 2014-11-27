@@ -144,12 +144,12 @@ var doc=Box.Documents.save("cinemas",
 
 This a complete example:
 ```javascript
-var cinema=Box.Documents.find(
+var cinemas=Box.Documents.find(
     "cinemas",
     {where:"id = '" id + "'"}
 );
 //merges the retrieved record with another one 
-cinema=_.extend(cinema,
+cinema=_.extend(cinema[0],
     {
       address2:"....."
     }
