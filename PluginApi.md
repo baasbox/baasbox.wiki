@@ -61,7 +61,7 @@ BaasBox exposes some server apis to custom scripts, that enables you to interact
 
 ### Database API
 
-Apis that allow you to interact with the server database.
+APIs that allow you to interact with the server database.
 
 #### Handling collections
 You can create,drop or check for the existence of a specific collection through the `Box.DB` api.
@@ -75,6 +75,18 @@ var success = Box.DB.dropCollection('name');
 var success = Box.DB.ensureCollection('name');
 // returns true if the collection 'name' exists'
 var exists = Box.DB.existsCollection('name');
+```
+
+#### Handling Documents
+```javascript
+Box.Documents.find(<collection name>,parameters)
+```
+Where:
++ collection name: is the name of the collection
++ parameters: an object that has pairs of key/values that define query criteria
+
+```javascript
+var docs = Box.Documents.find("cinemas",{where:"city = 'london'",orderBy:"name asc"});
 ```
 
 #### Transactions
@@ -109,7 +121,7 @@ var result = Box.runAsAdmin(function(){
  return 2;
 });
 ```
-### Documents API
+
 ### Users API
 ### Local storage
 ## Misc functions
