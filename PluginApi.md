@@ -244,7 +244,7 @@ http().get(function(req){
 ```
 
 ###Moment.js support
-To manipulate and format dates and timestamos you can use [Moment.js](http://momentjs.com/),
+To manipulate and format dates and timestamps you can use [Moment.js](http://momentjs.com/),
 ```javascript
 var moment=require('baasbox.moment');
 
