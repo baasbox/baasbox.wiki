@@ -214,6 +214,18 @@ var result = Box.runAsAdmin(function(){
 });
 ```
 
+Sometimes you want that a plugin can be invoked only by administrators. To ensure that you can do:
+```javascript
+http().post(function(req){
+  if (!Box.isAdmin()) return {status:401,content:"You are not an administrator"};
+  ...
+  ...
+  return {status:200};
+}
+````
+
+
+
 ### Users API
 ### Local storage
 ## Misc functions
