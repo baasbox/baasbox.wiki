@@ -1,4 +1,4 @@
-Baasbox offers a javascript extension api.
+BaasBox from v.0.9.0 offers a Javascript extension API.
 
 You can implement scripts to expose custom endpoints that interact with standard BaasBox functionalities.
 
