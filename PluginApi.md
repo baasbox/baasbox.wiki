@@ -54,6 +54,14 @@ http()
  });
 ```
 
+**NOTE**: if you send text or JSON data to an endpoint, it must not exceed 128KB, otherwise you will receive an error. This limit is imposed by the Play Framework.
+
+To change this limit, you have to pass the following parameter to the ```start```script:
+
+````
+./start -Dparsers.text.maxLength=256K
+````
+Ref: [Play body parsers](https://www.playframework.com/documentation/2.2.4/JavaBodyParsers)
 
 ### API
 
