@@ -310,3 +310,30 @@ http().get(function(req){
 ```
 
 ## Use cases
+### Protecting endpoints
+
+Plugins expose endpoints that can be called even without authentication.
+To ensure, for example, that the caller is a registered user:
+
+```javascript
+http().post(function(req){
+    var me=null;
+    try {
+        me=Box.Users.me();
+    } catch (e){
+      return {status:401,content:"Are you using this endpoint without authentication?"}  
+    }
+    ....
+    ....
+    return {status:200}
+```
+
+To check if is an administrator:
+```javascript
+http().post(function(req){
+  if (!Box.isAdmin()) return {status:401,content:"You are not an administrator"};
+  ...
+  ...
+  return {status:200};
+}
+````
