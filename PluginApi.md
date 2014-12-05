@@ -265,8 +265,11 @@ Output is:
 
 
 ### Local storage
+{TODO}
+
 ## Misc functions
 
+### Box.DB.isAnId()
 To check if a given ID is a valid identifier for a document or a file:
 ```javascript
     var ret=Box.DB.isAnId("ae868d93-e354-4777-bf53-2be1928d7c6"); //returns true or false
