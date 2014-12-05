@@ -241,9 +241,9 @@ var result = Box.DB.runInTransaction(function(ABORT){
 
 #### Admin
 
-Some apis like creating collections or dropping them require you to be an administrator.
+Some APIs like creating collections or dropping them require you to be an administrator.
 But you may want to expose endpoints which do something that is normally not available to other roles.
-For such cases a special api is exposed:
+For such cases a special API is exposed:
 
 ```javascript
 var result = Box.runAsAdmin(function(){
@@ -252,16 +252,6 @@ var result = Box.runAsAdmin(function(){
  return 2;
 });
 ```
-
-Sometimes you want that a plugin can be invoked only by administrators. To ensure that you can do:
-```javascript
-http().post(function(req){
-  if (!Box.isAdmin()) return {status:401,content:"You are not an administrator"};
-  ...
-  ...
-  return {status:200};
-}
-````
 
 
 ### Local storage
