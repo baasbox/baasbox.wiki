@@ -189,6 +189,37 @@ You can grant/revoke permissions on a particular Document.
                 .... //as grant
             });
 ```
+
+#### Handling Users
+To get an object representing the user who calls the endpoint:
+
+```javascript
+var user=Box.Users.me();
+Box.log(user);
+````
+Output is:
+```javascript
+{
+    "user": {
+        "name": "user1",
+        "status": "ACTIVE",
+        "roles": [{
+            "name": "registered",
+            "isrole": true
+        }]
+    },
+    "visibleByAnonymousUsers": {},
+    "visibleByTheUser": {},
+    "visibleByFriends": {},
+    "visibleByRegisteredUsers": {
+        "_social": {}
+    },
+    "signUpDate": "2014-12-05T12:03:14.203+0100",
+    "generated_username": false
+}
+```
+{TODO}
+
 #### Transactions
 
 Is it possible to execute multiple statement against the database in a transaction:
@@ -231,37 +262,6 @@ http().post(function(req){
   return {status:200};
 }
 ````
-
-
-
-### Users API
-To get an object representing the user who calls the endpoint:
-
-```javascript
-var user=Box.Users.me();
-Box.log(user);
-````
-Output is:
-```javascript
-{
-    "user": {
-        "name": "user1",
-        "status": "ACTIVE",
-        "roles": [{
-            "name": "registered",
-            "isrole": true
-        }]
-    },
-    "visibleByAnonymousUsers": {},
-    "visibleByTheUser": {},
-    "visibleByFriends": {},
-    "visibleByRegisteredUsers": {
-        "_social": {}
-    },
-    "signUpDate": "2014-12-05T12:03:14.203+0100",
-    "generated_username": false
-}
-```
 
 
 ### Local storage
