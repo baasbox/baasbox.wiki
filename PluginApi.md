@@ -267,6 +267,13 @@ Output is:
 ### Local storage
 ## Misc functions
 
+To check if a given ID is a valid identifier for a document or a file:
+```javascript
+    var ret=Box.DB.isAnId("ae868d93-e354-4777-bf53-2be1928d7c6");
+    return {status: 200,content:ret};    
+````
+
+
 ###Log
 You may need to log informations about your running script. You can see those logs directly in the console.
 To log something from your script you can use:
