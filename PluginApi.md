@@ -44,7 +44,9 @@ http(function(req) {
  var queryString = req.queryString;
  var headers = req.headers;
 // The return value of this method is the response that will be sent to the client (no callbacks [hell])
- return {status: /*status code*/200, content: /*any json you want to return*/ {baasbox: 'rocks'}};
+ return {status: /*status code*/200, 
+         content: /*any json you want to return*/ {baasbox: 'rocks'}
+ };
 });
 // you can override specific http methods
 http()
@@ -254,6 +256,29 @@ var result = Box.DB.runInTransaction(function(ABORT){
   // code to execute transactionally
   return ABORT; //return ABORT or throw an exception to rollback your transaction or any other value to commit. 
 });
+```
+
+#### Push Notifications
+You can send push notifications within a script:
+```Javascript
+Box.Push.send(username,params,[apps[]]);
+or
+Box.Push.send(usernames[],params,[apps[]]);
+```
+Where
++ username is a single string representing the username of the recipient of the message
++ usernames is an array of username
++ params is an object containing the parameters for the push message (please see documentation about Push notifications)
++ apps is an optional array of integer representing the app number to send the message (BaasBox supports up to three apps, please see the doc for further info). Default is just the app n.1
+
+```Javascript
+Box.Push.send(
+      ["user1","user2"],
+      {
+        message:"Hello World!",
+        custom: {data:2}
+       }
+      ,[1,2]);
 ```
 
 #### Admin
