@@ -41,6 +41,8 @@ http(function(req) {
  // req contains informations about the request such as:
  var method = req.method;
  var body = req.body;
+ var queryString = req.queryString;
+ var headers = req.headers;
 // The return value of this method is the response that will be sent to the client (no callbacks [hell])
  return {status: /*status code*/200, content: /*any json you want to return*/ {baasbox: 'rocks'}};
 });
