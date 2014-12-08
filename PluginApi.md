@@ -191,6 +191,7 @@ You can grant/revoke permissions on a particular Document.
 ```
 
 #### Handling Users
+##### Query
 To get an object representing the user who calls the endpoint:
 
 ```javascript
@@ -218,7 +219,21 @@ Output is:
     "generated_username": false
 }
 ```
-{TODO}
+
+To query the entire users-namespace:
+````
+Box.Users.find(parameters)
+```
+Where:
++ parameters: an object that has pairs of key/values that define query criteria
+
+Returns an array of users.
+
+```javascript
+var users = Box.Users.find({where:"user.name like 'john%'");
+```
+Queries are executed with the privileges and permissions of the user who calls the API
+
 
 #### Transactions
 
