@@ -1,14 +1,14 @@
-BaasBox from v.0.9.0 offers a Javascript extension API.
+Since v.0.9.0 BaasBox offers a Javascript extension API.
 
-You can implement scripts to expose custom endpoints that interact with standard BaasBox functionalities.
+You can implement scripts to expose custom endpoints that interact with standard BaasBox functions.
 
 ### Hello world
-You can create a sample script posting it's content at the endpoint `/admin/plugin` with a json body:
+You can create a sample script posting its content at the endpoint `/admin/plugin` with a JSON body:
 ```json
 {"code": "...the code of your script",
  "name": "sample.script"}
 ```
-A script like the following will expose a new endpoint that accepts `GET` http method at `/plugin/sample.script` that always returns a json response with "Hello World" content.
+A script like the following will expose a new endpoint that accepts the `GET` http method at `/plugin/sample.script` that always returns a JSON response with "Hello World" as content.
 
 ```javascript
 http().get(function(request){
@@ -18,27 +18,27 @@ http().get(function(request){
 
 ### Install
 Whenever a script is installed in the database. An optional installation callback is invoked.
-This is useful to setup something that you need to to get the plugin working.
-To add this callback simply add this lines to your script:
+This is useful to setup something that you need to get the plugin working.
+To add this callback, simply add this lines to your script:
 
 ```javascript
 on('install', function(req) { 
   // do everything you need to get your script working
-  // you may return false from this function to avoid the script be saved in the database.
+  // you may return false from this function to avoid the script being saved in the database.
   return true; 
 });
 ```
 
 ### Exposing endpoints
 
-Each script map directly to 0 or 1 endpoint.
-So if you create a new script with name `mycool.script` you can expose it's behavior implementing the `http` function. If you not implement this no endpoint will be available.
-This may be useful if you want to have some shared code accross different plugins without exposing any new endpoint.
+Each script maps directly to 0 or 1 endpoint.
+So if you create a new script with the name `mycool.script` you can expose its behavior implementing the `http` function. If you do not implement this, no endpoint will be available.
+This may be useful if you want to have some shared code across different plugins without exposing any new endpoints.
 
 ```javascript
 http(function(req) {
  // this function will handle all HTTP methods that are not overridden.
- // req contains informations about the request such as:
+ // req contains information about the request such as:
  var method = req.method;
  var body = req.body;
  var queryString = req.queryString;
@@ -69,14 +69,14 @@ Ref: [Play body parsers](https://www.playframework.com/documentation/2.2.4/JavaB
 
 ### API
 
-BaasBox exposes some server apis to custom scripts, that enables you to interact with other functionalities. Some of the apis are equivalent to the rest endpoints, but you can do more with scripts.
+BaasBox exposes some server APIs to custom scripts, that enables you to interact with other functions. Some of the APIs are equivalent to the rest endpoints, but you can do more with scripts.
 
 ### Database API
 
 APIs that allow you to interact with the server database.
 
 #### Handling collections
-You can create,drop or check for the existence of a specific collection through the `Box.DB` api.
+You can create, drop or check for the existence of a specific collection through the `Box.DB` API.
 
 ```javascript
 // create a new collection named 'name'
@@ -139,7 +139,7 @@ var doc=Box.Documents.save("cinemas",
 ```
 
 ##### Update
-To update a Document, you need to use the API you used for creation.
+To update a Document, you need to use the API you used for its creation.
 The script engine will check the presence of the ID field.
 If the ID exists, then an update will be executed, otherwise the record will be created.
 
@@ -241,9 +241,9 @@ Queries are executed with the privileges and permissions of the user who calls t
 
 #### Transactions
 
-Is it possible to execute multiple statement against the database in a transaction:
+It is possible to execute multiple statement against the database in a transaction:
 
-These are the pretty self explanatory apis.
+These are the pretty self explanatory APIs.
 ```javascript
 Box.DB.beginTransaction();
 var insideTransactionBlock = Box.DB.isInTransaction();
@@ -267,9 +267,9 @@ Box.Push.send(usernames[],params,[apps[]]);
 ```
 Where
 + username is a single string representing the username of the recipient of the message
-+ usernames is an array of username
++ usernames is an array of usernames
 + params is an object containing the parameters for the push message (please see documentation about Push notifications)
-+ apps is an optional array of integer representing the app number to send the message (BaasBox supports up to three apps, please see the doc for further info). Default is just the app n.1
++ apps is an optional array of integers representing the app number to send the message (BaasBox supports up to three apps, please see the doc for further info). App n.1 is the default one.
 
 ```Javascript
 Box.Push.send(
@@ -283,7 +283,7 @@ Box.Push.send(
 
 #### Admin
 
-Some APIs like creating collections or dropping them require you to be an administrator.
+Some APIs to create collections or drop them require you to be an administrator.
 But you may want to expose endpoints which do something that is normally not available to other roles.
 For such cases a special API is exposed:
 
@@ -310,7 +310,7 @@ To check if a given ID is a valid identifier for a document or a file:
 
 
 ###Log
-You may need to log informations about your running script. You can see those logs directly in the console.
+You may need to log information about your running script. You can see those logs directly in the console.
 To log something from your script you can use:
 ```javascript
 Box.log('my message');
@@ -363,7 +363,7 @@ http().post(function(req){
     return {status:200}
 ```
 
-To check if is an administrator:
+To check if it is an administrator:
 ```javascript
 http().post(function(req){
   if (!Box.isAdmin()) return {status:401,content:"You are not an administrator"};
