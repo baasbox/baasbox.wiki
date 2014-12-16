@@ -194,6 +194,26 @@ You can grant/revoke permissions on a particular Document.
             });
 ```
 
+#### Handling Links
+Functions to work with links are collected in the `Box.Links` object.
+
+##### Query
+You can access existing links using `find`.
+It accepts:
++ parameters: an object that has pairs of key/values that define query criteria or a string representing the id of a specific link
+
+```javascript
+var singleLink = Box.Links.find('link-id');
+var setOfLink = Box.Links.find({where: 'out.val = 3'});
+```
+#### Modify
+A new link can be created with `save` and deleted with `remove`
+A link must have a source a destination and a label.
+
+```javascript
+var res = Box.Links.save({sourceId: '<doc or file id>', destId:'<doc or file id', label: 'a label'});
+Box.Links.remove(res.id);
+```
 #### Handling Users
 ##### Query
 To get an object representing the user who calls the endpoint:
