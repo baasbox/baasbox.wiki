@@ -195,25 +195,95 @@ You can grant/revoke permissions on a particular Document.
 ```
 
 #### Handling Links
-Functions to work with links are collected in the `Box.Links` object.
+The plugin engine supports APIs to manage links. Howerver some operations may appear counter intuitive because the Link API is a wrapper around the "Edge" feature of OrientDB.
+
+In the first place, let's recap how links work:
+
+Links allow to connect documents and files to each other. They are similar to the relations in a relational database.
+Of course there are differences between relations and links. First of all, links have versus, secondly they have a name.
+
+Links are implemented using the graph capabilities of OrientDB that is the database engine embedded in BaasBox.
+
+As an example please see the code aside.
+
+```
+                             customer
+Document A          (out) -------------> (in)   Document B
+Invoices										Customers
+
+                               item
+Document A     		(out) -------------> (in)	Document C
+Invoices              							Products
+
+```
+
+
+Basically you can imagine documents and files like nodes in a graph. Each of them is a node that can be connected with others.
+Nodes are connected by links (or edges). Links have a versus, a label, and a source/destination pair of nodes.
+For further information on graph databases, nodes, links and how these are managed by OrientDB, please see the official [OrientDB WIKI site](https://github.com/orientechnologies/orientdb/wiki)
+
+You can query links by name and/or use filters to select linked documents (or file). 
+At the moment it is possible to execute query only on links, there are not APIs to traverse them or to query linked documents from a given one.
+
+##### Creation
+
+To create a link between two objects (documents or file):
+
+```Javascript
+            var link=Box.Links.save({
+                sourceId: invoiceId,
+                destId: productId,
+                label: "invoiceItem"
+            });
+```
+
+Where:
++ sourceId: is the BaasBox ID of the first object (_out_ in the above example)
++ destid: is the BaasBox ID of the second object (_in_ in the above example)
++ label: the label of the link.
+
+Please note that you can have as many links as you want between two documents or files even with the same label.
+
+To create a link, a user has to have at least the read permission on both objects to link.
+
+_Note_: links, like documents and files, have ID too.
+_Warning_: there is a known issue that causes a server error if, inside a transaction, you create a link where one of the two nodes involved has been created inside the same transaction.
+
+
+##### Update
+BaasBox does not allow to update a link
 
 ##### Query
-You can access existing links using `find`.
-It accepts:
-+ parameters: an object that has pairs of key/values that define query criteria or a string representing the id of a specific link
 
-```javascript
-var singleLink = Box.Links.find('link-id');
-var setOfLink = Box.Links.find({where: 'out.val = 3'});
+```Javascript
+	var links=Box.Links.find({
+ 		   where:"label='invoiceItem'"
+	   });
+	Box.log(links);
 ```
-#### Modify
-A new link can be created with `save` and deleted with `remove`
-A link must have a source a destination and a label.
 
-```javascript
-var res = Box.Links.save({sourceId: '<doc or file id>', destId:'<doc or file id', label: 'a label'});
-Box.Links.remove(res.id);
+To filter for a specific source object:
+```Javascript
+    var invoiceId = "......";
+	var links=Box.Links.find({
+ 		   where:"label='invoiceItem' and out.id=?",
+		   params:[invoiceId]
+	   });
+	Box.log(links);
 ```
+
+_Warning_: there is a known issue that causes a server error if, inside a transaction, you create a link and then query for it.
+
+
+##### Delete
+
+```Javascript
+    Box.Links.remove(id);
+```
+
+Where _id_ is the link ID to remove.
+
+
 #### Handling Users
 ##### Query
 To get an object representing the user who calls the endpoint:
