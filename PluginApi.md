@@ -394,12 +394,12 @@ var body_returned=result.body;
 
 ```
 
-To pass parameters (for example: ```http://validate.jsontest.com/?json=3```):
+To pass parameters (for example: ```http://validate.jsontest.com/?json={"k":"v"}```):
 ```javascript
 var result=Box.WS.get("http://validate.jsontest.com",
 						{
 							params:{
-								json:3
+								json:'{"k":"v"}'
 							}
 						});
 ```
