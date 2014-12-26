@@ -385,6 +385,26 @@ var result = Box.runAsAdmin(function(){
 });
 ```
 
+### Remote Web Services
+You can call external APIs using the _WS_ helper.
+
+```javascript
+var result=Box.WS.get("http://date.jsontest.com");
+var body_returned=result.body;
+
+```
+
+To pass parameters (for example: ```http://validate.jsontest.com/?json=3```):
+```javascript
+var result=Box.WS.get("http://validate.jsontest.com",
+						{
+							params:{
+								json:3
+							}
+						});
+```
+
+
 
 ### Local storage
 {TODO}
