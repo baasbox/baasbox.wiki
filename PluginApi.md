@@ -69,7 +69,7 @@ Ref: [Play body parsers](https://www.playframework.com/documentation/2.2.4/JavaB
 
 ### API
 
-BaasBox exposes some server APIs to custom scripts, that enables you to interact with other functions. Some of the APIs are equivalent to the rest endpoints, but you can do more with scripts.
+BaasBox exposes some server APIs to custom scripts, that enables you to interact with other functions. Some of the APIs are equivalent to the REST endpoints, but you can do more with scripts.
 
 ### Database API
 
