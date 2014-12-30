@@ -89,7 +89,7 @@ var success = Box.DB.ensureCollection('name');
 var exists = Box.DB.existsCollection('name');
 ```
 
-_NOTE_: the above methods work in an admin context.
+_NOTE_: the above methods work in an [admin context](#admin).
 
 #### Handling Documents
 ##### Query #####
