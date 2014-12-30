@@ -426,7 +426,9 @@ To log something from your script you can use:
 Box.log('my message');
 Box.log(myVeryCoolJsonObject);
 ```
-Remember to enable console logging 
+_NOTE_: the log() method accepts just one parameter.
+
+_NOTE 2_: Remember to enable console logging 
 
 ###Underscore.js support
 You can use the [Underscore.js](http://underscorejs.org/) library inside your scripts. To do so just include the following line on top of your script:
