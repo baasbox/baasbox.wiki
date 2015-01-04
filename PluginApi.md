@@ -121,7 +121,7 @@ http().get(function(req){
 Or you can wrap the query, and execute it as administrator:
 ```javascript
 var result = Box.runAsAdmin(function(){
-    return var ret=Box.Documents.find("cinemas",{
+    return Box.Documents.find("cinemas",{
             fields:"name,address as location",
             where:"city = 'london'",
             orderBy:"name asc"
