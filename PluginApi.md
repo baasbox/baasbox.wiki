@@ -340,6 +340,15 @@ Box.Users.save({
   visibleByTheUser:{....}    
 });
 ```
+
+or
+
+```Javascript
+var me = Box.Users.me();
+me.visibleByTheUser={privateAddress:"...."};
+Box.Users.save(me);
+```
+
 _NOTE_: ALL the profile sections are updated by this command. This means that if one of the profile section is missing, a _null_ value is stored and all previous data associated to that section is lost.
 ```Javascript
 Box.Users.save({});
@@ -356,6 +365,16 @@ Administrators can update any user role too (since v.0.9.2):
             role:"administrator",
             username:"user1"
         });
+    });
+```
+
+To change the role of the current user:
+```Javascript
+var me = Box.Users.me();
+me.username=me.user.namename;
+me.role="new_role":
+Box.runAsAdmin(function(){
+        Box.Users.save(me);
     });
 ```
 
