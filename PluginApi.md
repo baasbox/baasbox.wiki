@@ -340,14 +340,15 @@ Box.Users.save({
   visibleByTheUser:{....}    
 });
 ```
-
 _NOTE_: ALL the profile sections are updated by this command. This means that if one of the profile section is missing, a _null_ value is stored and all previous data associated to that section is lost.
 ```Javascript
 Box.Users.save({});
 ```
 Deletes all profile data associated to the current user.
 
-Administrators can update a user role too (since v.0.9.2):
+_NOTE2_: the parameter object of the Box.Users.save() API is not the same object returned by the Box.Users.find() function. The save() API ignores the "roles" and the "user" fields. To change roles, suspend/activate users, change their usernames, you must use specific APIs.
+
+Administrators can update any user role too (since v.0.9.2):
 ```Javascript
     Box.runAsAdmin(function(){
         Box.Users.save({
