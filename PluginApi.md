@@ -330,6 +330,33 @@ var users = Box.Users.find({where:"user.name like 'john%'");
 ```
 Queries are executed with the privileges and permissions of the user who calls the API
 
+##### Update
+To update the current user profile:
+```Javascript
+Box.Users.save({
+  visibleByTheUser:{...} ,
+  visibleByAnonymousUsers:{....},
+  visibleByRegisteredUsers:{....},
+  visibleByTheUser:{....}    
+});
+```
+
+_NOTE_: ALL the profile sections are updated by this command. This means that if one of the profile section is missing, a _null_ value is stored and all previous data associated to that section is lost.
+```Javascript
+Box.Users.save({});
+```
+Deletes all profile data associated to the current user.
+
+Administrators can update a user role too (since v.0.9.2):
+```Javascript
+    Box.runAsAdmin(function(){
+        Box.Users.save({
+            visibleByTheUser:{...} ,
+            role:"administrator",
+            username:"user1"
+        });
+    });
+```
 
 #### Transactions
 
