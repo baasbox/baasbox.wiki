@@ -378,6 +378,47 @@ Box.runAsAdmin(function(){
     });
 ```
 
+##### Change Password
+(Since v.0.9.2)
+
+````Javascript
+Box.Users.changePassword(<username>,<new_password>);
+````
+
+To change the password of the current user:
+````Javascript
+Box.Users.changePassword(context.userName,"new_terrific_unguessable_password");
+````
+
+To change the password of a user:
+````
+Javascript
+Box.runAsAdmin(function(){
+        Box.Users.changePassword("user1","new_terrific_unguessable_password");
+    });
+````
+
+
+##### Change Username
+(Since v.0.9.2)
+
+````Javascript
+Box.Users.changeUsername(<username>,<new_username>);
+````
+
+To change the username of the current user:
+````Javascript
+Box.Users.changeUsername(context.userName,"new_username");
+````
+To change the username of a user:
+````Javascript
+Box.runAsAdmin(function(){
+        Box.Users.changeUsername("user1","user2");
+    });
+````
+
+
+
 #### Transactions
 
 It is possible to execute multiple statement against the database in a transaction:
