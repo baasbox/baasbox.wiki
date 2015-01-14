@@ -397,7 +397,7 @@ Box.runAsAdmin(function(){
         Box.Users.changePassword("user1","new_terrific_unguessable_password");
     });
 ````
-
+_WARNING_: after invoking the changePassword() API, the database connection in no longer available! You can still operate as admin using the runAsAdmin() API.
 
 ##### Change Username
 (Since v.0.9.2)
@@ -417,6 +417,7 @@ Box.runAsAdmin(function(){
     });
 ````
 
+_WARNING_: after invoking the changeUsername() API, the database connection in no longer available! You can still operate as admin using the runAsAdmin() API.
 
 
 #### Transactions
