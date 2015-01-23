@@ -516,8 +516,11 @@ To log something from your script you can use:
 ```javascript
 Box.log('my message');
 Box.log(myVeryCoolJsonObject);
+//---since v.0.9.2 ---
+Box.log("This is the object",obj);
+var i=3;
+Box.log("There are %d records",i);
 ```
-_NOTE_: the log() method accepts just one parameter.
 
 _NOTE 2_: Remember to enable console logging 
 
