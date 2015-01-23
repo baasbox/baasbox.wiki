@@ -391,8 +391,7 @@ Box.Users.changePassword(context.userName,"new_terrific_unguessable_password");
 ````
 
 To change the password of a user:
-````
-Javascript
+````Javascript
 Box.runAsAdmin(function(){
         Box.Users.changePassword("user1","new_terrific_unguessable_password");
     });
