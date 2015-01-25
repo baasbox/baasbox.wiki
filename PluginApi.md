@@ -68,6 +68,7 @@ To change this limit, you have to pass the following parameter to the ```start``
 ````
 Ref: [Play body parsers](https://www.playframework.com/documentation/2.2.4/JavaBodyParsers)
 
+**NOTE 2**: the `req.remote` attribute follows the rules of the Play Framework `Http.RequestHeader.remoteAddress` property as documented [here](https://www.playframework.com/documentation/2.2.4/api/java/play/mvc/Http.RequestHeader.html#remoteAddress())
 ### API
 
 BaasBox exposes some server APIs to custom scripts, that enables you to interact with other functions. Some of the APIs are equivalent to the REST endpoints, but you can do more with scripts.
