@@ -114,7 +114,10 @@ http().get(function(req){
     var ret=Box.Documents.find("cinemas",{
             fields:"name,address as location",
             where:"city = 'london'",
-            orderBy:"name asc"
+            orderBy:"name asc",
+            //to limit the resultset
+            page:0,
+            recordsPerPage: 10
     })
     return {status: 200,content:ret};    
 });
