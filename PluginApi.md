@@ -502,7 +502,53 @@ var result=Box.WS.get("http://validate.jsontest.com",
 
 
 ### Local storage
-{TODO}
+Each plugin has a completely (initially empty) private storage space for persisting informations across invocations, avoiding the need to create an external collection or document, for simple use cases.
+
+You may access it's api through the `storage` plugin property.
+
+```javascript
+on('install',function(e) {
+  // put an object in local storage
+  var two = storage.set({value: 2});
+  return true;
+})
+
+http().get(function(req) {
+ // get the content of local storage 
+ var st = storage.get();
+ return {status: 200, content: st.value};
+});
+```
+
+Storage has one more function that let's you implement simple transactional operations, namely the `swap` function.
+This is a naive implementation of a simple request counter
+
+```javascript
+http().get(function(req) {
+ var x = storage.get();
+ x||=0;
+ x =storage.set(x+1);
+ return {status: 200,content: {count: x}};
+});
+```
+When the script reaches the line where it tries to increment the counter a concurrent request may have reached the same endpoint, invalidating the whole purpose of the plugin.
+A better alternative would be to use `swap` instead.
+You pass in an updating function as an argument, that receives the current storage content as a parameter and returns the updated content.
+```javascript
+http().get(function(req) {
+ // no other request can modify the storage during a swap
+ 
+ var newValue = storage.swap(function(currentValue) {
+   currentValue||=0;
+   var newValue = currentValue+1;
+   return newValue;
+ });
+ 
+ return {status: 200, content:{count: newValue}};
+});
+```
+
+If your use case requires to have the oldContent instead you can replace `swap` with it's sibling `trade`. It updates the content, but returns the old value.
 
 ## Misc functions
 
