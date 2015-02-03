@@ -532,7 +532,7 @@ _NOTE 2_: Remember to enable console logging
 
 Plugins can behave as libraries exposing reusable functions to other scripts that you install in BaasBox.
 
-Suppose you have a wonderful function that you want to reuse accross all the other plugins that you have created in plugin 'mylibrary.shared'.
+Suppose you have a wonderful function that you want to reuse accross all the other plugins that you have created in 'mylibrary.shared'.
 
 ```javascript
 //mylibrary.shared
@@ -557,8 +557,11 @@ http().get(function(req) {
 });
 ```
 
-`exports` object can also be completely replaced with you own javascript object, but it's not modifiable from eventHandlers.
+`exports` object can also be completely replaced with your own javascript object like in:
 
+```javascript
+exports = {x:2,getX: function(x){ return this.x+1;})};
+```
 
 
 ###Underscore.js support
