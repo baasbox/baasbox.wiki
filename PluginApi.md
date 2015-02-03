@@ -528,6 +528,39 @@ Box.log("There are %d records",i);
 
 _NOTE 2_: Remember to enable console logging 
 
+## Share code between plugins
+
+Plugins can behave as libraries exposing reusable functions to other scripts that you install in BaasBox.
+
+Suppose you have a wonderful function that you want to reuse accross all the other plugins that you have created in plugin 'mylibrary.shared'.
+
+```javascript
+//mylibrary.shared
+
+var wonderful = function(x) {
+  return 'Wonderful '+x;
+}
+
+//you can expose wonderful
+//using the exports object
+exports.wonderful = wonderful;
+```
+
+Than from any other plugin you can reuse the exposed function:
+
+```javascript
+//myother.plugin
+var lib = require('mylibrary.shared');
+
+http().get(function(req) {
+  return {status: 200,content: lib.wonderful('Ok')};
+});
+```
+
+`exports` object can also be completely replaced with you own javascript object, but it's not modifiable from eventHandlers.
+
+
+
 ###Underscore.js support
 You can use the [Underscore.js](http://underscorejs.org/) library inside your scripts. To do so just include the following line on top of your script:
 ```javascript
