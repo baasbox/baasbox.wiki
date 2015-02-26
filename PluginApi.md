@@ -362,6 +362,9 @@ Deletes all profile data associated to the current user.
 
 _NOTE2_: the parameter object of the Box.Users.save() API is not the same object returned by the Box.Users.find() function. The save() API ignores the "roles" and the "user" fields. To change roles, suspend/activate users, change their usernames, you must use specific APIs.
 
+##### Change Role
+(Since v.0.9.2)
+
 Administrators can update any user role too (since v.0.9.2):
 ```Javascript
     Box.runAsAdmin(function(){
