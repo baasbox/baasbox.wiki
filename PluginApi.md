@@ -186,12 +186,12 @@ You can grant/revoke permissions on a particular Document.
             {
                 roles: {
                     read:["anonymous"],
-                    update:["registered"]
+                    write:["registered"]
                     delete:[]
                 },
                 users: {
                    delete:["user1"],
-                   update:["user1","user2"]
+                   write:["user1","user2"]
                 }
             });
 
