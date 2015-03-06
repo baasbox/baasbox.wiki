@@ -392,6 +392,9 @@ Box.runAsAdmin(function(){
 ````Javascript
 Box.Users.changePassword(<username>,<new_password>);
 ````
+This API cannot be executed within a transaction.
+
+It returns always _null_ and it raises an exception in case of problem (non-existent user, there is an open transaction) 
 
 To change the password of the current user:
 ````Javascript
