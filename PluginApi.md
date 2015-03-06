@@ -394,7 +394,7 @@ Box.Users.changePassword(<username>,<new_password>);
 ````
 This API cannot be executed within a transaction.
 
-It returns always _null_ and it raises an exception in case of problem (non-existent user, there is an open transaction) 
+It always returns _null_ and it raises an exception in case of problem (non-existent user, there is an open transaction) 
 
 To change the password of the current user:
 ````Javascript
@@ -415,6 +415,9 @@ _WARNING_: after invoking the changePassword() API, the database connection in n
 ````Javascript
 Box.Users.changeUsername(<username>,<new_username>);
 ````
+This API cannot be executed within a transaction.
+
+It always returns null and it raises an exception in case of problem (non-existent user, there is an open transaction)
 
 To change the username of the current user:
 ````Javascript
