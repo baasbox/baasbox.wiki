@@ -186,12 +186,13 @@ You can grant/revoke permissions on a particular Document.
             {
                 roles: {
                     read:["anonymous"],
-                    write:["registered"],
+                    write:["registered"], //DEPRECATED, see issue #682
+                    update:["registered"], //since v.0.9.4
                     delete:[]
                 },
                 users: {
                    delete:["user1"],
-                   write:["user1","user2"]
+                   write:["user1","user2"] //DEPRECATED, since v.0.9.4 use "update" instead
                 }
             });
 
@@ -200,6 +201,8 @@ You can grant/revoke permissions on a particular Document.
                 .... //as grant
             });
 ```
+**NOTE**: giving the permissions to update or delete a document, does not mean that this record can be read too. The permission to read is not given implicitly by the system. You have to give it explicitly. As the matter of fact under certain conditions trying to update (or delete) a record without having the permission to read it result in an error.
+
 
 #### Handling Links
 The plugin engine supports APIs to manage links. Howerver some operations may appear counter intuitive because the Link API is a wrapper around the "Edge" feature of OrientDB.
