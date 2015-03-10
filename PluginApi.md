@@ -5,9 +5,23 @@ You can implement scripts to expose custom endpoints that interact with standard
 ### Hello world
 You can create a sample script posting its content at the endpoint `/admin/plugin` with a JSON body:
 ```json
-{"code": "...the code of your script",
- "name": "sample.script"}
+{
+ "lang": "Javascript",
+ "name": "sample.script",
+ "code": "...the code of your script..."
+}
 ```
+or
+```javascript
+{
+ "lang": "Javascript",
+ "name": "sample.script",
+ "encoded" : "BASE64", //since 0.9.4
+ "code": "...the code of your script encoded in BASE64..."
+}
+```
+**NOTE**: the only supported language is Javascript.
+
 A script like the following will expose a new endpoint that accepts the `GET` http method at `/plugin/sample.script` that always returns a JSON response with "Hello World" as content.
 
 ```javascript
