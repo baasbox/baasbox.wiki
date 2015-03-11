@@ -309,6 +309,24 @@ Where _id_ is the link ID to remove.
 
 
 #### Handling Users
+
+##### Create a new user
+
+```javascript
+ Box.Users.create(
+                "john_doe",  //the username
+                "a_very_hard_to_guess_password",  //the password
+                "registered",   //is a string: "administrator","registered".....
+                {       //profile sections 
+                   visibleByTheUser:{},          //data visible only by the user himself and admins
+                   visibleByFriends:{},          //data visible only by their "friends"
+                   visibleByRegisteredUsers:{},  //data visible by all the registered users
+                   visibleByAnonymousUsers:{}    //data visible by anonymous caller
+                }
+            );
+```
+**NOTE**: you can create new user only in [admin context](#admin)
+
 ##### Query
 To get an object representing the user who calls the endpoint:
 
