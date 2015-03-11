@@ -147,7 +147,7 @@ var result = Box.runAsAdmin(function(){
 });
 ```
 
-##### Creation
+##### Create
 To create a Document:
 ```javascript
 var doc=Box.Documents.save("cinemas",
@@ -192,6 +192,13 @@ Box.log(cinema);
 //updates the Document
 Box.Documents.save("cinemas",cinema);
 ```
+
+##### Delete
+To delete a document:
+```javascript
+Box.Documents.remove("cinemas",doc_id);
+```
+Where doc_id is the id of the document you want to remove.
 
 ##### Permissions
 You can grant/revoke permissions on a particular Document.
