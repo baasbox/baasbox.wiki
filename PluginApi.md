@@ -278,7 +278,7 @@ Please note that you can have as many links as you want between two documents or
 To create a link, a user has to have at least the read permission on both objects to link.
 
 _Note_: links, like documents and files, have ID too.
-_Warning_: there is a known issue that causes a server error if, inside a transaction, you create a link where one of the two nodes involved has been created inside the same transaction.
+> _Warning_: there is a known issue that causes a server error if, inside a transaction, you create a link where one of the two nodes involved has been created inside the same transaction.
 
 
 ##### Update
@@ -303,7 +303,7 @@ To filter for a specific source object:
 	Box.log(links);
 ```
 
-_Warning_: there is a known issue that causes a server error if, inside a transaction, you create a link and then query for it.
+> _Warning_: there is a known issue that causes a server error if, inside a transaction, you create a link and then query for it.
 
 
 ##### Delete
@@ -449,7 +449,7 @@ Box.runAsAdmin(function(){
         Box.Users.changePassword("user1","new_terrific_unguessable_password");
     });
 ````
-_WARNING_: after invoking the changePassword() API, the database connection in no longer available! You can still operate as admin using the runAsAdmin() API.
+> _WARNING_: after invoking the changePassword() API, the database connection in no longer available! You can still operate as admin using the runAsAdmin() API.
 
 ##### Change Username
 (Since v.0.9.2)
@@ -472,7 +472,7 @@ Box.runAsAdmin(function(){
     });
 ````
 
-_WARNING_: after invoking the changeUsername() API, the database connection in no longer available! You can still operate as admin using the runAsAdmin() API.
+> _WARNING_: after invoking the changeUsername() API, the database connection in no longer available! You can still operate as admin using the runAsAdmin() API.
 
 
 #### Transactions
@@ -633,7 +633,7 @@ Execute any arbitrary statement against the database:
     Box.DB.exec("update names_collection set age=age+1"); 
 ````
 
-__WARNING__: using this function you can alter the DB schema and stop BaasBox to work properly. Use it __at_your_own_risk__
+> __WARNING__: using this function you can alter the DB schema and stop BaasBox to work properly. Use it __at_your_own_risk__. 
 
 
 ###Log
