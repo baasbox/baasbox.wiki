@@ -226,11 +226,11 @@ You can grant/revoke permissions on a particular Document.
 
 
 #### Handling Links
-The plugin engine supports APIs to manage links. Howerver some operations may appear counter intuitive because the Link API is a wrapper around the "Edge" feature of OrientDB.
+The plugin engine supports APIs to manage links. However some operations may appear counter intuitive because the Link API is a wrapper around the "Edge" feature of OrientDB.
 
 In the first place, let's recap how links work:
 
-Links allow to connect documents and files to each other. They are similar to the relations in a relational database.
+Links allow to connect documents, files and users (since 0.9.4) to each other. They are similar to the relations in a relational database.
 Of course there are differences between relations and links. First of all, links have versus, secondly they have a name.
 
 Links are implemented using the graph capabilities of OrientDB that is the database engine embedded in BaasBox.
