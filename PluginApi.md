@@ -610,6 +610,31 @@ To check if a given ID is a valid identifier for a document or a file:
     return {status: 200,content:ret};    
 ````
 
+### Box.DB.select()
+(Since v.0.9.4)
+
+Execute a select statement against the database:
+```javascript
+    var ret=Box.DB.select("from my_collection where last_name = ?",["smith"]); 
+    // or...
+    ret=Box.DB.select("first_name, age from my_collection where last_name = ?",["smith"]); 
+    return {status: 200,content:ret};    
+````
+You can execute any SELECT statement allowed by OrientDB.
+
+__NOTE__: the "select" keyword is missing from the statement
+
+### Box.DB.exec()
+(Since v.0.9.4)
+
+Execute any arbitrary statement against the database:
+```javascript
+    Box.DB.exec("create index names_collection.lastname notunique"); 
+    Box.DB.exec("update names_collection set age=age+1"); 
+````
+
+__WARNING__: using this function you can alter the DB schema and stop BaasBox to work properly. Use it __at_your_own_risk__
+
 
 ###Log
 You may need to log information about your running script. You can see those logs directly in the console.
