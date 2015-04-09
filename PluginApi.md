@@ -633,7 +633,7 @@ Execute any arbitrary statement against the database:
     Box.DB.exec("update names_collection set age=age+1"); 
 ````
 
-> __WARNING__: using this function you can alter the DB schema and stop BaasBox to work properly. Use it __at_your_own_risk__. 
+> __WARNING__: using this function you can alter the DB schema and stop BaasBox from working properly. Use it __at_your_own_risk__. 
 
 
 ###Log
