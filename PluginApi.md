@@ -212,8 +212,10 @@ You can grant/revoke permissions on a particular Document.
                     delete:[]
                 },
                 users: {
-                   delete:["user1"],
+                   read:["user1"],
                    write:["user1","user2"] //DEPRECATED, since v.0.9.4 use "update" instead
+                   update:["user3"], //since v.0.9.4
+                   delete:["user1"]
                 }
             });
 
