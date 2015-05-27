@@ -552,7 +552,35 @@ var result=Box.WS.get("http://validate.jsontest.com",
 						});
 ```
 
+You can also use _post()_, _put()_ and _delete()_:
+```javascript
+var data_to_send={
+  name:"john",
+  last_name:"doe"
+};
+var result = Box.WS.post(
+	"http://www.example.com/store_data", 
+        data_to_send,
+        {
+            params:{},
+            headers:{"Content-Type":"application/json"}
+         }
+);//post
+```
 
+**IMPORTANT NOTE**: if you need to post data using the **application/x-www-form-urlencoded** content type, you need to do as shown in the following example:
+
+```javascript
+var data_to_send="&name=john&last_name=doe&"; //IMPORTANT: put ALWAYS '&' chars before and after the body when use the application/x-www-form-urlencoded content-type
+result=Box.WS.post(
+	"http://www.example.com/store_data",
+    	data_to_send,
+        {
+            params:{},
+            headers:{"Content-Type":"application/x-www-form-urlencoded"}
+        }
+    );//post
+```
 
 ### Local storage
 Each plugin has a completely (initially empty) private storage space for persisting informations across invocations, avoiding the need to create an external collection or document, for simple use cases.
