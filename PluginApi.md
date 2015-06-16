@@ -325,16 +325,20 @@ Where _id_ is the link ID to remove.
  Box.Users.create(
                 "john_doe",  //the username
                 "a_very_hard_to_guess_password",  //the password
-                "registered",   //is a string: "administrator","registered".....
-                {       //profile sections 
+                "registered",   //the user role, is a string: "administrator","registered".....
+                {       
+                   //profile sections 
                    visibleByTheUser:{},          //data visible only by the user himself and admins
                    visibleByFriends:{},          //data visible only by their "friends"
                    visibleByRegisteredUsers:{},  //data visible by all the registered users
                    visibleByAnonymousUsers:{}    //data visible by anonymous caller
                 }
+                ,id: "user unique id"                 // since v.0.9.4 - OPTIONAL! Useful during ETL procedures
             );
 ```
 **NOTE**: you can create new user only in [admin context](#admin)
+
+**NOTE 2**: if the _id_ field is omitted, then BaasBox will assign a unique ID. These IDs can be used with the _Link_ API (since v.0.9.4).
 
 ##### Query
 To get an object representing the user who calls the endpoint:
