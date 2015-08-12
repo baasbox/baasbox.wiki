@@ -318,6 +318,7 @@ Where _id_ is the link ID to remove.
 
 
 #### Handling Users
+You can also manage user sessions (since 1.0.0-M3)
 
 ##### Create a new user
 
@@ -497,6 +498,80 @@ Or you can wrap a transactional code block in a function:
 var result = Box.DB.runInTransaction(function(ABORT){
   // code to execute transactionally
   return ABORT; //return ABORT or throw an exception to rollback your transaction or any other value to commit. 
+});
+```
+#### Handling Sessions
+(since 1.0.0-M3)
+
+##### Get the actual Session object
+```Javascript
+var actual_session = Box.Sessions.getCurrent();
+```
+Returns _null_ if no session is available into the current context (for example the plugin was called without session token, or using basic authentication)
+
+A Session object has the following format:
+```Javascript
+{
+      "X-BAASBOX-APPCODE": "<...the appcode of this specific BaasBox server...>",
+      "X-BB-SESSION": "9b797c1d-9f54-43fc-954b-02163e9ec99c", //the session token
+      "USERNAME": "<username>",
+      "EXPIRE_TIME": 1439393466176 //the expiration date in EPOC format
+    }
+```
+Note that the EXPIRE_TIME field changes anytime the token is used, accordingly with the _session_tokens.timeout_ setting.
+
+##### Get all the active sessions of a specific user
+Only administrators can call this API.
+```Javascript
+var user_sessions = Box.Sessions.find("user1");
+```
+
+##### Revoke a Session Token
+Only administrators can revoke a Session Token.
+
+```Javascript
+var the_token = "9b797c1d-9f54-43fc-954b-02163e9ec99c";
+Box.Sessions.revoke(the_token);
+```
+The session will remain valid through all the plugin execution.
+
+##### Revoke all sessions of a given user
+```Javascript
+Box.Sessions.revokeAll("user1"));
+```
+
+##### Create a Session object
+In order to create a Session object, you need to know the username and the password of the of the user.
+```Javascript
+var session = Box.Sessions.create("user1","password"));
+```
+
+This API is useful when you want to implement your own login/signup procedure.
+For example:
+```Javascript
+http().post(function(req){
+    var token = Box.runAsAdmin(function(){
+        var body = req.body;
+        var username = body.username;
+        var password = body.password;
+        
+        /* do other tasks here */
+        
+        Box.Users.create(
+            username,
+            password,
+            "registered",   //the user role, is a string: "administrator","registered".....
+            {       
+                //profile sections 
+                visibleByTheUser:{},          //data visible only by the user himself and admins
+                visibleByFriends:{},          //data visible only by their "friends"
+                visibleByRegisteredUsers:{},  //data visible by all the registered users
+                visibleByAnonymousUsers:{}    //data visible by anonymous caller
+            });
+        var session = Box.Sessions.create(username,password);
+        return session["X-BB-SESSION"];
+    });
+    return {status: 200, content:token};    
 });
 ```
 
