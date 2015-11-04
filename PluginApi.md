@@ -582,7 +582,7 @@ In version 1.0.0 a new cache mechanism has been implemented inside Baasbox's Plu
 There are three main methods: 
 
 ```
-Box.cache.set(key,value,params)
+Box.Cache.set(key,value,params)
 ```
 
 __get__ is used to write a specific value in the specified cache scope (user scope by default).It accepts two parameters: key and value.A __Key__ can be any string that can be used later for referencing the value developer wants to store in the cache, __Value__ can be anything (simple value or object) that will be stored below the key specified.
@@ -591,7 +591,7 @@ The params parameter can contain two additional parameters:
 - __ttl__ the seconds the value should be persisted in the cache before expiration (default is __3600__)
 
 ```
-Box.cache.getOrElse(key,params)
+Box.Cache.getOrElse(key,params)
 ```
 
 __getOrElse__ is used to restore a value from the cache: a callback can be passed to the method (in the params object) to handle a missing value scenario.The first parameter of the method is the __key__ we want to query while the __params__ object can contain 
@@ -600,14 +600,14 @@ __getOrElse__ is used to restore a value from the cache: a callback can be passe
 - __callback__ a function (which has the original key as only argument) that will be invoked when the cache doesn't contain the key we are asking for
 
 ```
-Box.cache.get(key,cacheScope) 
+Box.Cache.get(key,cacheScope) 
 ```
 
 works exactly as getOrElse but without a callback.This means that if the cache doesn't contains specified __key__ an undefined value is returned to the plugin.
 The first parameter of the method is the __key__ we want to query while the second is the __cacheScope__ which can assume the values 'user' or 'app'
 
 ```
-Box.cache.remove(key,params)
+Box.Cache.remove(key,params)
 ```
 
 __remove__, as the name implies, removes a value from the cache.Nothing happens if the key specified doesn't exists.The params argument contains:
@@ -626,7 +626,7 @@ http().get(function(req){
         return {status:400,content:'key must be specified'}
     }
     var result = Box.Cache.getOrElse(cacheKey,{scope:cacheScope,callback:function(key){
-        return {status:404}
+        return {content:{message:'key not found',error:true}}
     }})
     if(result){
     	return {status: 200,content:result};
