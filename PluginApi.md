@@ -574,6 +574,40 @@ http().post(function(req){
     return {status: 200, content:token};    
 });
 ```
+#### Cache (since 1.0.0-M3)
+
+
+In version 1.0.0 a new cache mechanism has been implemented inside Baasbox's Plugin Engine: this will allow developers to store and retreive non sensitive data without the need to store them into a specific collection.The Cache implementation has two main scopes: a __User__ scope which is visible only for the authenticated user (you can imagine that as a Session) and an __App__ scope where everyone can access.__User__ scope is the default selected if not specified otherwise.
+
+There are three main methods: 
+
+## Box.cache.set(key,value,params)
+
+__get__ is used to write a specific value in the specified cache scope (user scope by default).It accepts two parameters: key and value.A __Key__ can be any string that can be used later for referencing the value developer wants to store in the cache, __Value__ can be anything (simple value or object) that will be stored below the key specified.
+The params parameter can contain two additional parameters: 
+- __scope__ which can assume the values 'user'(default one) and 'app' and specifies the cache scope in which the value should be stored
+- __ttl__ the seconds the value should be persisted in the cache before expiration (default is __3600__)
+
+## Box.cache.getOrElse(key,params)
+
+__getOrElse__ is used to restore a value from the cache: a callback can be passed to the method (in the params object) to handle a missing value scenario.The first parameter of the method is the __key__ we want to query while the __params__ object can contain 
+
+- __scope__ which can assume the values 'user'(default one) and 'app' and specifies the cache scope in which the value should be stored
+- __callback__ a function (which has the original key as only argument) that will be invoked when the cache doesn't contain the key we are asking for
+
+## Box.cache.get(key,params) 
+
+works exactly as getOrElse but without a callback.This means that if the cache doesn't contains specified __key__ an undefined value is returned to the plugin.
+The first parameter of the method is the __key__ we want to query while the __params__ object can contain 
+
+- __scope__ which can assume the values 'user'(default one) and 'app' and specifies the cache scope in which the value should be stored
+
+## Box.cache.remove(key,params)
+
+__remove__, as the name implies, removes a value from the cache.Nothing happens if the key specified doesn't exists.The params argument contains:
+
+- __scope__ which can assume the values 'user'(default one) and 'app' and specifies the cache scope in which the value should be stored
+
 
 #### Push Notifications
 You can send push notifications within a script:
