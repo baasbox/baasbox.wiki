@@ -600,13 +600,11 @@ __getOrElse__ is used to restore a value from the cache: a callback can be passe
 - __callback__ a function (which has the original key as only argument) that will be invoked when the cache doesn't contain the key we are asking for
 
 ```
-Box.cache.get(key,params) 
+Box.cache.get(key,cacheScope) 
 ```
 
 works exactly as getOrElse but without a callback.This means that if the cache doesn't contains specified __key__ an undefined value is returned to the plugin.
-The first parameter of the method is the __key__ we want to query while the __params__ object can contain 
-
-- __scope__ which can assume the values 'user'(default one) and 'app' and specifies the cache scope in which the value should be stored
+The first parameter of the method is the __key__ we want to query while the second is the __cacheScope__ which can assume the values 'user' or 'app'
 
 ```
 Box.cache.remove(key,params)
@@ -616,6 +614,54 @@ __remove__, as the name implies, removes a value from the cache.Nothing happens 
 
 - __scope__ which can assume the values 'user'(default one) and 'app' and specifies the cache scope in which the value should be stored
 
+> Example
+
+Let's have a look at a small example using the Cache API in the Plugin Engine.
+
+```javascript
+http().get(function(req){
+    var cacheKey = req.queryString.key;
+    var cacheScope= req.queryString.cacheScope || 'app'
+    if(!cacheKey){
+        return {status:400,content:'key must be specified'}
+    }
+    var result = Box.Cache.getOrElse(cacheKey,{scope:cacheScope,callback:function(key){
+        return {status:404}
+    }})
+    if(result){
+    	return {status: 200,content:result};
+    }
+}).post(function(req){
+    var cacheScope = req.body.cacheScope || 'app'
+    var cacheKey = req.body.key;
+    var cacheValue = req.body.value;
+    if(!cacheKey || !cacheValue) {
+        return {status:400,content:'key and value must be specified'}
+    }else{
+        Box.Cache.set(cacheKey,cacheValue,{scope:cacheScope});
+        return {status: 200};    
+    }
+    
+}).delete(function(req){
+    var cacheScope = req.queryString.cacheScope || 'app';
+    var cacheKey = req.queryString.key;
+    if(!cacheKey) {
+        return {status:400,content:'key must be specified'}
+    }else{
+        Box.Cache.remove(cacheKey,{scope:cacheScope});
+        return {status: 200};    
+    };
+});
+```
+
+In the snippet above we have a plugin that handles the GET,POST and DELETE method.
+
+- The GET accepts two params from the queryString: cacheScope and key. Then it invokes the
+ __getOrElse__ method with provided params and additionally adds a callback to handle the unexistent value.
+
+- The POST method handles a cache write by parsing the body of the request and invoking the __set__ method.
+
+- The DELETE method gets the scope and the key from the query string and invokes the __remove__ method.
 
 #### Push Notifications
 You can send push notifications within a script:
