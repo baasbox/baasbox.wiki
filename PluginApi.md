@@ -709,13 +709,16 @@ var body_returned=result.body;
 
 ```
 
-To pass parameters (for example: ```http://validate.jsontest.com/?json={"k":"v"}```):
+Requests have a timeout set to 5000ms.
+
+To pass parameters (for example: ```http://validate.jsontest.com/?json={"k":"v"}```) and to specify a new timeout value (since 1.0.0-M3):
 ```javascript
 var result=Box.WS.get("http://validate.jsontest.com",
 						{
 							params:{
 								json:'{"k":"v"}'
-							}
+							},
+							timeout:10000
 						});
 ```
 
