@@ -415,7 +415,7 @@ _NOTE2_: the parameter object of the Box.Users.save() API is not the same object
 (since v.1.0.0-M3)
 Administrators will be able to drop a user by its username.
 ```javascript
-Box.Users.remove("username_to_Delete");
+Box.Users.remove("username_to_delete");
 ```
 It returns __true__ in case of successful operation
 
