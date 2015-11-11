@@ -411,6 +411,14 @@ Deletes all profile data associated to the current user.
 
 _NOTE2_: the parameter object of the Box.Users.save() API is not the same object returned by the Box.Users.find() function. The save() API ignores the "roles" and the "user" fields. To change roles, suspend/activate users, change their usernames, you must use specific APIs.
 
+##### Drop User
+(since v.1.0.0-M3)
+Administrators will be able to drop a user by its username.
+ Box.Users.save({
+            username:"toDelete"
+        });
+It returns __true__ in case of successful operation
+
 ##### Change Role
 (Since v.0.9.2)
 
