@@ -226,6 +226,45 @@ You can grant/revoke permissions on a particular Document.
 ```
 **NOTE**: giving the permissions to update or delete a document, does not mean that this record can be read too. The permission to read is not given implicitly by the system. You have to give it explicitly. As the matter of fact under certain conditions trying to update (or delete) a record without having the permission to read it result in an error.
 
+#### Navigate documents' links
+(since 1.0.0-M3)
+
+It's now possible to navigate links entering or leaving an originating document through the plugin engine.This API replace the old one to extract the links informations and will be enhanced with additional functionalities in next release. 
+
+As an example consider a blog posts and comments structure where we have a posts collection where a document can be linked to multiple documents in a comments collection.Have a look at the snippet below:
+
+```javascript
+http().get(function(req){
+    var collectionName = req.queryString.postCollection[0];
+    var id = req.queryString.postId[0];
+    var linksObject = {linkName:'comment',linkDir:'to'};
+    if(req.queryString.where){
+    	linksObject.where = req.queryString.where[0]
+    	 if(req.queryString.params){
+    	    	linksObject.params = req.queryString.params 
+    	    }
+    }
+   
+    var result = Box.Documents.Links.find(collectionName,id,{links:linksObject})
+    if(result){
+    	return {status: 200,content:result};
+    }
+});
+```
+
+In the plugin we extract the collectionName and the id of the post we want to get the related comments.The API call is
+```
+Box.Documents.Links.find(collectionName,postId,{links:linksObject})
+```
+
+It accepts three parameters: 
+- collectionName which contains the name of the collection of the document we are starting from
+- id which contains the id of the originating document
+- an additional object with a property __links__
+
+This third parameter has a single mandatory property called __linkName__ that contains the name of the label of the link we want to query.
+
+It can also contain a __linkDir__ property (defaulted to the value _to_) that represents the direction of the link we want to navigate.Additionally, in the links object all the pagination and query criteria params are accepted.
 
 #### Handling Links
 The plugin engine supports APIs to manage links. However some operations may appear counter intuitive because the Link API is a wrapper around the "Edge" feature of OrientDB.
