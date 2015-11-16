@@ -1,3 +1,3 @@
-Welcome to the baasbox wiki!
+Welcome to the BaasBox wiki!
 
-* [[Plugin code docs|PluginApi]]
+* [[Plugin Engine|https://github.com/baasbox/baasbox/wiki/Plugin-Engine]]
