@@ -131,11 +131,15 @@ http().get(function(req){
             orderBy:"name asc",
             //to limit the resultset
             page:0,
-            recordsPerPage: 10
+            recordsPerPage: 10,
+            fetchPlan: "_audit:2" //since 1.0.0-M3.
     })
     return {status: 200,content:ret};    
 });
 ```
+
+BaasBox supports the OrientDB _fetchPlan_ parameter to set a fetching strategy.
+Please see http://orientdb.com/docs/1.7.8/orientdb.wiki/Fetching-Strategies.html#format for more info.
 
 Or you can wrap the query, and execute it as administrator:
 ```javascript
@@ -868,6 +872,15 @@ Execute a select statement against the database:
     return {status: 200,content:ret};    
 ````
 You can execute any SELECT statement allowed by OrientDB.
+
+_DB.select()_ API support the OrientDB _fetchPlan_ parameter. For more info, please see http://orientdb.com/docs/1.7.8/orientdb.wiki/Fetching-Strategies.html#format
+
+```javascript
+Box.DB.select('first_name, age from my_collection where last_name = ?",["smith"],{
+        fetchPlan:"_audit:2"
+    });
+```
+
 
 __NOTE__: the "select" keyword is missing from the statement
 
