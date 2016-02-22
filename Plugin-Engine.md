@@ -876,7 +876,7 @@ You can execute any SELECT statement allowed by OrientDB.
 _DB.select()_ API support the OrientDB _fetchPlan_ parameter. For more info, please see http://orientdb.com/docs/1.7.8/orientdb.wiki/Fetching-Strategies.html#format
 
 ```javascript
-Box.DB.select('first_name, age from my_collection where last_name = ?",["smith"],{
+Box.DB.select("first_name, age from my_collection where last_name = ?",["smith"],{
         fetchPlan:"_audit:2"
     });
 ```
