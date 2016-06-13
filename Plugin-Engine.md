@@ -757,19 +757,23 @@ You can call external APIs using the _WS_ helper.
 ```javascript
 var result=Box.WS.get("http://date.jsontest.com");
 var body_returned=result.body;
+if (result.status==200) { //you can test the HTTP status code returned by the remote server
+  ...
+}
 
 ```
 
 Requests have a timeout set to 5000ms.
 
-To pass parameters (for example: ```http://validate.jsontest.com/?json={"k":"v"}```) and to specify a new timeout value (since 1.0.0-M3):
+To pass parameters in QueryString (for example: ```http://validate.jsontest.com/?key=value```) and to specify a new timeout value (since 1.0.0-M3):
 ```javascript
 var result=Box.WS.get("http://validate.jsontest.com",
 						{
-							params:{
-								json:'{"k":"v"}'
+							params:{ //here are the QueryString parameters
+								key:'value'
 							},
-							timeout:10000
+							timeout:10000,
+							attempts: 5 //(since v.1.0.0) Default is 1. The number of attempts before to return to the script (if call status is >= 400) or to raise an exception (error contacting the remote server)
 						});
 ```
 
