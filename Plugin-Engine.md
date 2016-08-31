@@ -777,6 +777,8 @@ var result=Box.WS.get("http://validate.jsontest.com",
 						});
 ```
 
+**NOTE**: the `timeout` parameter does not affect the `Connection Idle Timeout` (the maximum time the request can stay idle: connection is established but waiting for more data). If you need more flexibility, such as to control the `Connection Timeout` (the maximum time to wait when connecting to the remote host), you have to use the Java modifiers `ws.timeout`, `ws.timeout.connection`, `ws.timeout.idle` and `ws.timeout.request`. As documented [here](https://www.playframework.com/documentation/2.2.x/ScalaWS#Timeouts).
+
 You can also use _post()_, _put()_ and _delete()_:
 ```javascript
 var data_to_send={
